@@ -90,6 +90,58 @@ flowchart LR
 3. `ptel run`이 기록을 적재하고, 협동 세션의 중복을 제거하고, `game.yaml`의 지표를 계산합니다.
 4. 결과 `playtest.sqlite`를 SQLite 도구나 Metabase로 봅니다.
 
+### 예시: 몬스터별 필요 타수 확인하기
+
+"슬라임은 3대면 잡히게 만들었는데, 실제로도 그럴까?"를 확인해 봅니다.
+
+**① 게임 코드** — 몬스터가 죽을 때 맞은 횟수를 한 줄로 기록합니다.
+
+```csharp
+Telemetry.Record("enemy_killed",
+    ("enemy_id", enemy.Id),           // 예: "slime"
+    ("weapon_id", player.WeaponId),   // 예: "sword"
+    ("hits_taken", enemy.HitCount));
+```
+
+**② game.yaml** — 몬스터별 평균 타수를 지표로 정의합니다.
+
+```yaml
+metrics:
+  - name: avg_hits_to_kill
+    type: avg
+    event: enemy_killed
+    param: hits_taken
+    by: enemy_id
+```
+
+**③ 실행과 조회** — 로그를 모아 `ptel run`을 돌리고, 결과 DB에서 몬스터별 값을 봅니다.
+
+```bash
+ptel run logs --game mygame
+```
+
+```sql
+SELECT dimension_value AS enemy_id, value
+FROM v_metrics_global_dimension
+WHERE metric_name = 'avg_hits_to_kill';
+```
+
+| enemy_id | value |
+|---|---|
+| slime | 3.2 |
+| golem | 11.8 |
+
+슬라임은 의도대로지만, 골렘은 의도한 8타보다 훨씬 단단하다는 것을 알 수 있습니다.
+
+무기별로 보고 싶으면 `by: weapon_id`로 바꾸고 지표만 다시 계산합니다.
+**게임 코드는 그대로 두고 YAML만 고칩니다.**
+
+```bash
+ptel run --game mygame --skip-load
+```
+
+> 변수 이름(`enemy.Id`, `enemy.HitCount`)과 결과 숫자는 설명을 위해 지어낸 값입니다.
+
 ---
 
 ## 시작하기
