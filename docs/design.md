@@ -1,7 +1,7 @@
 # 설계 노트
 
 Playtest Telemetry 를 고치거나 새 기능을 더하는 사람을 위한 문서다. 무엇이 어디에 있고,
-왜 그렇게 만들었는지를 적는다. 설치와 사용법은 [사용 가이드(README)](../README.md)에 있다.
+왜 그렇게 만들었는지를 적는다. 설치는 [README](../README.md)에, 사용법은 [사용 예제](tutorial.md)에 있다.
 
 도구는 두 부분으로 되어 있다.
 
@@ -29,7 +29,8 @@ Playtest Telemetry 를 고치거나 새 기능을 더하는 사람을 위한 문
 | `unity/` | 수집기 Unity 패키지 (`package.json`, `Runtime/`, `Samples~/`) |
 | `pyproject.toml` | 분석 도구의 설치 정보. `ptel` 명령을 등록한다 |
 | `CHANGELOG.md` · `LICENSE` · `THIRD_PARTY_NOTICES.md` | 변경 내역 · MIT 라이선스 · 외부 구성요소 |
-| `README.md` | 사용 가이드 |
+| `README.md` | 소개와 설치 |
+| `docs/tutorial.md`, `docs/reference.md`, `docs/faq.md` | 사용 예제, 함수·명령 정의, FAQ |
 | `docs/design.md` | 이 문서 |
 
 ## 어디까지가 게임과 무관한가
